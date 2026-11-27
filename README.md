@@ -31,9 +31,17 @@ docker-compose run --rm yt-hourgen "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 
 # Create 6-minutes MP3 audio
 docker-compose run --rm yt-hourgen "https://www.youtube.com/watch?v=dQw4w9WgXcQ" -f mp3 -d 360
+
+# Download audio as MP3 without looping
+docker-compose run --rm yt-hourgen "https://www.youtube.com/watch?v=dQw4w9WgXcQ" --download-only
 ```
 
-Generated files will be in the `assets/` folder.
+Generated files will be in the `assets/` folder by default. Set `OUTPUT_DIR` to
+change the host folder used by Docker:
+
+```bash
+OUTPUT_DIR=/path/to/downloads docker-compose run --rm yt-hourgen "https://www.youtube.com/watch?v=dQw4w9WgXcQ" --download-only
+```
 
 ## 📦 Alternative: Local Installation
 
@@ -48,7 +56,13 @@ pip install -r requirements.txt
 
 # Use directly
 python main.py "https://www.youtube.com/watch?v=..." -f mp4 -d 3600
+
+# Download audio as MP3 without looping
+python main.py "https://www.youtube.com/watch?v=..." --download-only --output-dir ~/Downloads
 ```
+
+`--output-dir` (`-o`) selects the output folder (default: `assets/`). You can
+also set `YT_HOURGEN_OUTPUT_DIR` to change the default folder.
 
 **Note:** Requires Python 3.12+ and FFmpeg installed on your system.
 
@@ -60,6 +74,8 @@ docker-compose run --rm yt-hourgen <YOUTUBE_URL> [OPTIONS]
 Options:
   -d, --duration SECONDS  Target duration in seconds (default: 3600)
   -f, --format {mp3,mp4}  Output format (default: mp4)
+      --download-only     Download the audio as MP3 without looping
+  -o, --output-dir DIR    Output folder (default: assets/)
   -h, --help              Show help
 ```
 

@@ -4,8 +4,9 @@ services:
     image: yt-hourgen/latest
     container_name: yt_hourgen
     volumes:
-      - ./assets:/app/assets
+      - ${OUTPUT_DIR:-./assets}:/app/output
     environment:
       - PYTHONUNBUFFERED=1
+      - YT_HOURGEN_OUTPUT_DIR=/app/output
     stdin_open: true
     tty: true
